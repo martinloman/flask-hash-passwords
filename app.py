@@ -33,7 +33,7 @@ def login():
         conn.close()
         if user and check_password_hash(user['password'], password):
             session['user_id'] = user['id']
-            session['username'] = user['user_name']
+            session['username'] = user['username']
             flash('Login successful!', 'success')
             return redirect(url_for('dashboard'))
         else:
@@ -65,7 +65,7 @@ def register():
 
 @app.route('/hash')
 def hash():
-    return generate_password_hash(request.args.get('password'))
+    return generate_password_hash(request.args.get('password'), salt_length=100)
 
 @app.route('/dashboard')
 def dashboard():

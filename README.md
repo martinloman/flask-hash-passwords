@@ -13,7 +13,7 @@ This is a simple Flask app with a login page. User credentials are read from a M
    ```sql
    CREATE DATABASE demo;
    USE demo;
-   CREATE TABLE user (
+   CREATE TABLE users (
      id INT PRIMARY KEY AUTO_INCREMENT,
      user_name VARCHAR(255) NOT NULL,
      password VARCHAR(255) NOT NULL
