@@ -10,7 +10,7 @@ DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',  # replace with your MySQL username
     'password': '',  # replace with your MySQL password
-    'database': 'demo'
+    'database': 'webbserv_demo'
 }
 
 def get_db_connection():
@@ -27,7 +27,7 @@ def login():
         password = request.form['password']
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
-        cursor.execute('SELECT * FROM user WHERE user_name = %s', (username,))
+        cursor.execute('SELECT * FROM users WHERE username = %s', (username,))
         user = cursor.fetchone()
         cursor.close()
         conn.close()
@@ -50,7 +50,7 @@ def register():
         try:
             conn = get_db_connection()
             cursor = conn.cursor()
-            cursor.execute('INSERT INTO user (user_name, password) VALUES (%s, %s)', (username, hashed_password))
+            cursor.execute('INSERT INTO users (username, password) VALUES (%s, %s)', (username, hashed_password))
             conn.commit()
             cursor.close()
             conn.close()
@@ -61,6 +61,11 @@ def register():
         except Exception as e:
             flash('Error creating account.', 'danger')
     return render_template('register.html')
+
+
+@app.route('/hash')
+def hash():
+    return generate_password_hash(request.args.get('password'))
 
 @app.route('/dashboard')
 def dashboard():
